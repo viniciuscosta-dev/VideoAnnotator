@@ -1,65 +1,65 @@
 # VideoML Editor
 
-**Software de análise e anotação de vídeos médicos para avaliação de exames de fluoroscopia**
+**Medical video analysis and annotation software for evaluating fluoroscopy exams**
 
 ---
 
-## Sobre o Projeto
+## About the Project
 
-O **VideoML Editor** é um software de análise de vídeos médicos criado para auxiliar médicos e fonoaudiólogos na avaliação de exames de fluoroscopia do tipo **VFSS** (Videofluoroscopic Swallowing Study) utilizando o método **ASPEKT**.
+**VideoML Editor** is a medical video analysis tool built to help physicians and speech-language pathologists evaluate **VFSS** (Videofluoroscopic Swallowing Study) fluoroscopy exams using the **ASPEKT** method.
 
-A ferramenta permite carregar vídeos nos formatos AVI e MP4, navegar frame a frame e criar anotações estruturadas diretamente sobre o vídeo. O software oferece recursos para:
+It loads AVI and MP4 videos, lets you step through them frame by frame, and lets you create structured annotations directly on the video. The software provides features for:
 
-- Criação e manipulação de **pontos**, **retas**, **ângulos** e **máscaras** (seleção livre e pincel)
-- Registro visual de eventos clínicos relevantes
-- Exportação de máscaras binárias para uso em pipelines de Machine Learning
-- Organização hierárquica de frames de interesse e geometrias associadas
-
----
-
-## Público-Alvo
-
-| Perfil | Uso |
-|--------|-----|
-| **Profissionais de saúde** | Análises temporais e espaciais durante avaliação clínica da deglutição |
-| **Pesquisadores** | Estudos quantitativos da deglutição na área de saúde |
-| **Estudantes** | Anotações sistemáticas em vídeos médicos para aprendizagem ou pesquisa |
+- Creating and editing **points**, **lines**, **angles**, and **masks** (free-hand selection and brush)
+- Visually recording relevant clinical events
+- Exporting binary masks for use in Machine Learning pipelines
+- Organizing frames of interest and their associated geometries in a hierarchy
 
 ---
 
-## Aviso Importante
+## Target Audience
 
-> Este software é uma **prova de conceito em desenvolvimento**, construída para demonstrar a viabilidade de integrar em um único ambiente o player de vídeo, as ferramentas de anotação e a estrutura de gerenciamento de objetos.
+| Profile | Use |
+|---------|-----|
+| **Healthcare professionals** | Temporal and spatial analysis during clinical swallowing assessment |
+| **Researchers** | Quantitative swallowing studies in healthcare |
+| **Students** | Systematic annotation of medical videos for learning or research |
+
+---
+
+## Important Notice
+
+> This software is a **proof of concept under development**, built to show that a video player, annotation tools, and an object management structure can be combined in a single environment.
 >
-> - Algumas funcionalidades ainda estão em expansão
-> - O desempenho pode variar conforme o tamanho do vídeo e a complexidade das anotações
-> - **Esta versão ainda não passou por validação clínica formal**
+> - Some features are still being expanded
+> - Performance may vary depending on video size and annotation complexity
+> - **This version has not yet undergone formal clinical validation**
 
 ---
 
-## Requisitos
+## Requirements
 
-### Sistema Operacional
+### Operating System
 - Windows 10/11
 - Linux (Ubuntu 20.04+)
 - macOS 11+
 
-### Dependências
-- Python 3.10 ou superior
-- PySide6 (Qt6 para Python)
+### Dependencies
+- Python 3.10 or later
+- PySide6 (Qt6 for Python)
 
 ---
 
-## Instalação
+## Installation
 
-### 1. Clone o repositório
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/caioseda/MLVideoEditor.git
 cd MLVideoEditor
 ```
 
-### 2. Crie um ambiente virtual (recomendado)
+### 2. Create a virtual environment (recommended)
 
 ```bash
 # Windows
@@ -71,9 +71,9 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Instale as dependências
+### 3. Install the dependencies
 
-Instale as bibliotecas do arquivo `requirements.txt`:
+Install the libraries listed in `requirements.txt`:
 
 ```bash
 pip install -r requirements.txt
@@ -81,9 +81,9 @@ pip install -r requirements.txt
 
 ---
 
-## Como Executar
+## How to Run
 
-### Opção 1: Executar o arquivo principal
+### Option 1: Run the main file
 
 ```bash
 python main.py
@@ -91,83 +91,90 @@ python main.py
 
 ---
 
-## Guia Rápido de Uso
+## Quick Start Guide
 
-### Carregar um Vídeo
-- **Menu:** Arquivo → Abrir
-- **Drag & Drop:** Arraste o arquivo de vídeo para a janela do programa
-- **Formatos suportados:** AVI, MP4
+### Loading a Video
+- **Menu:** File → Open
+- **Drag & Drop:** Drag the video file into the program window
+- **Supported formats:** AVI, MP4
 
-### Navegação
-| Ação | Controle |
-|------|----------|
-| Play/Pause | Botão ▶/⏸ ou `Espaço` |
-| Avançar 1 frame | `→` (seta direita) |
-| Retroceder 1 frame | `←` (seta esquerda) |
-| Ir para posição | Clique na timeline |
+### Navigation
+| Action | Control |
+|--------|---------|
+| Play/Pause | ▶/⏸ button or `Space` |
+| Forward 1 frame | `→` (right arrow) |
+| Back 1 frame | `←` (left arrow) |
+| Go to position | Click on the timeline |
 
-### Ferramentas de Anotação
-| Ferramenta | Botão | Descrição |
-|------------|-------|-----------|
-| Seleção | 🖱 | Cursor padrão |
-| Mão (Pan) | ✋ | Mover visualização com zoom |
-| Ponto | ● | Marcar pontos de interesse |
-| Reta | ╱ | Desenhar linhas |
-| Ângulo | ∠ | Medir ângulos (Shift = 90°) |
-| Free-hand | ◌ | Desenho livre para máscaras |
-| Brush | 🖌 | Pincel para máscaras |
+### Annotation Tools
+| Tool | Button | Description |
+|------|--------|-------------|
+| Select | 🖱 | Default cursor |
+| Hand (Pan) | ✋ | Move the view while zoomed in |
+| Point | ● | Mark points of interest |
+| Line | ╱ | Draw lines |
+| Angle | ∠ | Measure angles (Shift = 90°) |
+| Free-hand | ◌ | Free drawing for masks |
+| Brush | 🖌 | Brush for masks |
 
-### Configurar Ferramentas
-- **Clique direito** no botão da ferramenta para acessar opções de cor, tamanho e espessura
+### Configuring Tools
+- **Right-click** a tool button to open its color, size, and thickness options
 
-### Exportar Máscara Binária
-1. Crie uma máscara usando Free-hand ou Brush
-2. Na árvore de frames, clique com **botão direito** na máscara (▣)
-3. Selecione "Criar máscara binária..."
-4. Escolha o local para salvar o arquivo PNG
+### Exporting a Binary Mask
+1. Create a mask using Free-hand or Brush
+2. In the frame tree, **right-click** the mask (▣)
+3. Select "Create binary mask..."
+4. Choose where to save the PNG file
 
 ---
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
 MLVideoEditor/
 ├── videoml_editor/
 │   ├── __init__.py
-│   ├── app.py                 # Ponto de entrada da aplicação
-│   ├── main_window.py         # Janela principal e lógica da UI
-│   ├── video_view.py          # Visualização do vídeo e anotações
-│   └── player_controller.py   # Controle de reprodução de vídeo
+│   ├── app.py                 # Application entry point
+│   ├── main_window.py         # Main window and UI logic
+│   ├── video_view.py          # Video display and annotations
+│   └── player_controller.py   # Video playback control
 ├── README.md
 ├── requirements.txt
-└── main.py
+├── main.py
 └── ...
 ```
 
 ---
 
-## Funcionalidades
+## Features
 
-### Implementadas
-- [x] Carregamento de vídeos (AVI, MP4)
-- [x] Navegação frame a frame
-- [x] Controles de play/pause
-- [x] Zoom e pan na visualização
-- [x] Anotação de pontos
-- [x] Anotação de retas
-- [x] Anotação de ângulos (com suporte a 90° via Shift)
-- [x] Máscara free-hand
-- [x] Máscara brush
-- [x] Exportação de máscaras binárias (PNG)
-- [x] Organização hierárquica de frames e geometrias
-- [x] Renomear/deletar anotações
+### Implemented
+- [x] Video loading (AVI, MP4)
+- [x] Frame-by-frame navigation
+- [x] Play/pause controls
+- [x] Zoom and pan in the viewer
+- [x] Point annotation
+- [x] Line annotation
+- [x] Angle annotation (with 90° snapping via Shift)
+- [x] Free-hand mask
+- [x] Brush mask
+- [x] Binary mask export (PNG)
+- [x] Hierarchical organization of frames and geometries
+- [x] Rename/delete annotations
 
-### Em Desenvolvimento 
-- [ ] Salvamento/carregamento de projetos
-- [ ] Exportação de anotações em formato estruturado
-- [ ] Suporte a mais formatos de vídeo
-- [ ] Validação clínica
+### In Development
+- [ ] Saving/loading projects
+- [ ] Exporting annotations in a structured format
+- [ ] Support for more video formats
+- [ ] Clinical validation
 
 ---
 
-*Desenvolvido para apoiar a análise clínica e pesquisa em videofluoroscopia da deglutição.*
+*Developed to support clinical analysis and research in videofluoroscopic swallowing studies.*
+
+
+## Authors
+Developed by **Vinicius Costa** and **[Caio Seda](https://github.com/caioseda)**
+as the final project for the *Machine Learning* course (PhD in Computer Science, UNIVERSITY).
+
+**My contributions:** Annotation Tools
